@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+option csharp_namespace = "MiniECommerce.Contracts.Inventory";
+
+package inventory;
+
+service InventoryService {
+  rpc CheckStock (StockRequest) returns (StockResponse);
+  rpc ReserveStock (ReserveStockRequest) returns (ReserveStockResponse);
+  rpc ReduceStock (ReduceStockRequest) returns (ReduceStockResponse);
+}
+
+message StockRequest {
+  int32 product_id = 1;
+  int32 quantity = 2;
+}
+
+message StockResponse {
+  bool available = 1;
+  int32 quantity = 2;
+}
+
+message ReserveStockRequest {
+  int32 product_id = 1;
+  int32 quantity = 2;
+}
+
+message ReserveStockResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message ReduceStockRequest {
+  int32 product_id = 1;
+  int32 quantity = 2;
+}
+
+message ReduceStockResponse {
+  bool success = 1;
+  string message = 2;
+}
